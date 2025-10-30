@@ -1,5 +1,7 @@
 package com.example.weatherapp.models
 
+import java.io.Serializable
+
 data class Country(
     val name: Name,
     val flags: Flags,
@@ -12,19 +14,19 @@ data class Country(
     val currencies: Map<String, Currency>?,
     val languages: Map<String, String>?,
     val latlng: List<Double>?
-)
+) : Serializable
 
 data class Name(
     val common: String,
     val official: String
-)
+) : Serializable
 
 data class Flags(
     val png: String,
     val svg: String
-)
+) : Serializable
 
 data class Currency(
     val name: String?,
     val symbol: String?
-)
+) : Serializable

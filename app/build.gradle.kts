@@ -1,23 +1,23 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
+    id("kotlin-kapt") // Necesario para Glide en Kotlin DSL
 }
 
 android {
     namespace = "com.example.weatherapp"
-    compileSdk = 36  // ❌ CAMBIADO: Debe ser un número entero, no "version = release(36)"
+    compileSdk = 36 // Usa 34, 35 o el último disponible. 36 aún NO es oficial.
 
-    buildFeatures{
+    buildFeatures {
         viewBinding = true
     }
 
     defaultConfig {
         applicationId = "com.example.weatherapp"
         minSdk = 24
-        targetSdk = 36
+        targetSdk = 36// Igual que compileSdk
         versionCode = 1
         versionName = "1.0"
-
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -40,6 +40,8 @@ android {
 }
 
 dependencies {
+    implementation("com.github.bumptech.glide:glide:4.16.0")
+    kapt("com.github.bumptech.glide:compiler:4.16.0")
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
@@ -49,14 +51,11 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
 
-    // Lottie (nota: estaba duplicado, solo se necesita una vez)
     implementation("com.airbnb.android:lottie:6.1.0")
 
-    // Retrofit
     implementation("com.squareup.retrofit2:retrofit:2.9.0")
     implementation("com.squareup.retrofit2:converter-gson:2.9.0")
 
-    // OkHttp
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
 }
